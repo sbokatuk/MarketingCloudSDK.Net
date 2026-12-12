@@ -258,6 +258,13 @@ jobs:
           docker image prune --all --force || true
           echo "after:  $(df -h --output=avail / | tail -1) available"
 
+      - name: Select JDK 17 for the net8 device build
+        if: matrix.target-framework == 'net8.0-android34.0'
+        run: |
+          # The Salesforce AARs contain Java 17 classes. Pass the JDK to MSBuild explicitly.
+          "${JAVA_HOME_17_X64:?}/bin/javac" -version
+          echo "JavaSdkDirectory=${JAVA_HOME_17_X64}" >> "${GITHUB_ENV}"
+
       - name: Enable KVM
         # The x86_64 emulator is unusably slow without hardware acceleration, and the runner
         # image does not grant access to /dev/kvm by default.
