@@ -3,8 +3,8 @@
 [![NuGet](https://img.shields.io/nuget/v/MarketingCloudSDK.Net?label=nuget)](https://www.nuget.org/packages/MarketingCloudSDK.Net)
 [![release](https://github.com/sbokatuk/MarketingCloudSDK.Net/actions/workflows/release.yml/badge.svg)](https://github.com/sbokatuk/MarketingCloudSDK.Net/actions/workflows/release.yml)
 [![Targets: net8.0 | net9.0 | net10.0](https://img.shields.io/badge/targets-net8.0%20%7C%20net9.0%20%7C%20net10.0-512BD4)](#installing)
-[![MarketingCloudSDK 11.0.2](https://img.shields.io/badge/MarketingCloudSDK-11.0.2-099DFD)](https://github.com/salesforce-marketingcloud/MarketingCloudSDK-iOS/releases)
-[![marketingcloudsdk 11.0.1](https://img.shields.io/badge/marketingcloudsdk-11.0.1-099DFD)](https://salesforce-marketingcloud.github.io/MarketingCloudSDK-Android/)
+[![MarketingCloudSDK 12.0.0](https://img.shields.io/badge/MarketingCloudSDK-12.0.0-099DFD)](https://github.com/salesforce-marketingcloud/MarketingCloudSDK-iOS/releases)
+[![marketingcloudsdk 12.0.0](https://img.shields.io/badge/marketingcloudsdk-12.0.0-099DFD)](https://salesforce-marketingcloud.github.io/MarketingCloudSDK-Android/)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-orange)](#licence)
 
 **One Salesforce Marketing Cloud MobilePush API for .NET.** Awaitable initialization with real
@@ -168,12 +168,12 @@ The façade does not change what MobilePush itself needs from the app:
 
 ## Packages and versions
 
-Two packages. The version is `<MarketingCloudSDK iOS version>.<binding revision>` — `11.0.2.3`
-is MarketingCloudSDK **11.0.2**, revision **3**, and the Android side of the same release is
-marketingcloudsdk **11.0.1**.
+Two packages. The version is `<MarketingCloudSDK iOS version>.<binding revision>` — `12.0.0.1`
+is MarketingCloudSDK **12.0.0**, revision **1**, and the Android side of the same release is
+marketingcloudsdk **12.0.0**.
 
 > **Why one version names one SDK.** Salesforce releases the iOS and Android SDKs on separate
-> cadences and their version numbers have never matched. A façade over both has to pick one line
+> cadences. On the 12.0.0 line their version numbers match. A façade over both has to pick one line
 > to name itself after or invent a third numbering that maps to nothing. It picks iOS — the same
 > convention the SFMCSDK.Net core façade uses — and states the Android version everywhere it
 > states its own.
@@ -185,9 +185,9 @@ marketingcloudsdk **11.0.1**.
 
 | MarketingCloudSDK.Net | MarketingCloudSDK (iOS, native) | marketingcloudsdk (Android, native) | MarketingCloudSDK.Net.iOS | MarketingCloudSDK.Net.Android | SFMCSDK.Net |
 | --- | --- | --- | --- | --- | --- |
-| 11.0.2.3 | 11.0.2 | 11.0.1 | 11.0.2.3 | 11.0.1.2 | 4.0.1.2 |
+| 12.0.0.1 | 12.0.0 | 12.0.0 | 12.0.0.1 | 12.0.0.1 | 5.0.0.1 |
 
-The dependencies are pinned **exactly** (`[11.0.2.3]` / `[11.0.1.2]` / `[4.0.1.2]`), not
+The dependencies are pinned **exactly** (`[12.0.0.1]` / `[12.0.0.1]` / `[5.0.0.1]`), not
 floored: the façade calls each binding's hand-written convenience layer — the `Action` overloads
 of `Init`/`RequestSdk` on Android, the hand-maintained `sfmc_*` category surface on iOS — and
 those carry no compatibility promise across binding revisions. A newer binding is consumed by
@@ -198,13 +198,13 @@ reason: the two release together from one commit.
 ## Installing
 
 ```xml
-<PackageReference Include="MarketingCloudSDK.Net" Version="11.0.2.3" />
+<PackageReference Include="MarketingCloudSDK.Net" Version="12.0.0.1" />
 ```
 
 MAUI apps that want the DI wiring instead reference:
 
 ```xml
-<PackageReference Include="MarketingCloudSDK.Net.Maui" Version="11.0.2.3" />
+<PackageReference Include="MarketingCloudSDK.Net.Maui" Version="12.0.0.1" />
 ```
 
 The façade ships nine target frameworks: `net8.0`, `net9.0`, `net10.0`, each with its
@@ -220,8 +220,8 @@ the same app can still consume the façade directly with one `AddSingleton` line
 **iOS 12.2** (the MobilePush framework is Swift and relies on the OS Swift runtime, ABI-stable
 from 12.2), **Android API 26** (the `.aar` manifests' own floor).
 
-The platform heads pull `MarketingCloudSDK.Net.Android 11.0.1.2` /
-`MarketingCloudSDK.Net.iOS 11.0.2.3` transitively — and with them the whole native graph
+The platform heads pull `MarketingCloudSDK.Net.Android 12.0.0.1` /
+`MarketingCloudSDK.Net.iOS 12.0.0.1` transitively — and with them the whole native graph
 (Firebase Messaging and AndroidX on Android; the AppGroupSDK payload and the SFMC SDK core on
 iOS). Every head, the neutral ones included, also pulls `SFMCSDK.Net`, whose `ISfmcIdentity` is
 part of this façade's public surface. Apps reference only this package unless they want the raw
@@ -307,7 +307,7 @@ resolve without publishing anything.
 
 ```sh
 mkdir -p artifacts   # then, when working against unreleased sibling builds, drop their nupkgs in
-./build/BuildNugets.sh                # packs both packages at 11.0.2.3 into ./artifacts
+./build/BuildNugets.sh                # packs both packages at 12.0.0.1 into ./artifacts
 dotnet test tests/MarketingCloudSDK.Net.UnitTests -p:SfmcNeutralOnly=true
 dotnet test tests/MarketingCloudSDK.Net.PackageTests
 ```
@@ -319,8 +319,8 @@ Three suites, cheapest first — each catches what the previous one cannot see:
 ```sh
 dotnet test tests/MarketingCloudSDK.Net.UnitTests -p:SfmcNeutralOnly=true   # validation, guard, neutral contract
 dotnet test tests/MarketingCloudSDK.Net.PackageTests                        # TFMs, exact pins, licence, symbols
-./.github/scripts/run-simulator-tests.sh 11.0.2.3 net9.0-ios18.0            # the façade over the real SDK
-./.github/scripts/run-emulator-tests.sh 11.0.2.3 net9.0-android35.0
+./.github/scripts/run-simulator-tests.sh 12.0.0.1 net9.0-ios18.0            # the façade over the real SDK
+./.github/scripts/run-emulator-tests.sh 12.0.0.1 net9.0-android35.0
 ```
 
 `-p:SfmcNeutralOnly=true` collapses the referenced façade to its neutral target frameworks, so

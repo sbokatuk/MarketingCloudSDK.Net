@@ -24,8 +24,8 @@
       CheckReadmeVersions.sh and the workflows sed-parse these elements by name; keep them as
       literal values on their own lines rather than composing them from other properties.
     -->
-    <SfmcNativeVersion>11.0.2</SfmcNativeVersion>
-    <SfmcBindingRevision>3</SfmcBindingRevision>
+    <SfmcNativeVersion>12.0.0</SfmcNativeVersion>
+    <SfmcBindingRevision>1</SfmcBindingRevision>
     <VersionPrefix>$(SfmcNativeVersion).$(SfmcBindingRevision)</VersionPrefix>
 
     <!--
@@ -33,7 +33,7 @@
       README checker and the release notes can name it without deriving it from the package
       version, which would silently go wrong the day the binding revision grows a fifth digit.
     -->
-    <SfmcAndroidNativeVersion>11.0.1</SfmcAndroidNativeVersion>
+    <SfmcAndroidNativeVersion>12.0.0</SfmcAndroidNativeVersion>
 
     <!--
       The binding and core package versions this façade is compiled against, referenced with
@@ -53,9 +53,9 @@
       Scripts sed-parse these properties by name (CheckReadmeVersions.sh, release.yml); keep
       them literal.
     -->
-    <SfmcAndroidPackageVersion>11.0.1.2</SfmcAndroidPackageVersion>
-    <SfmcIosPackageVersion>11.0.2.3</SfmcIosPackageVersion>
-    <SfmcCorePackageVersion>4.0.1.2</SfmcCorePackageVersion>
+    <SfmcAndroidPackageVersion>12.0.0.1</SfmcAndroidPackageVersion>
+    <SfmcIosPackageVersion>12.0.0.1</SfmcIosPackageVersion>
+    <SfmcCorePackageVersion>5.0.0.1</SfmcCorePackageVersion>
   </PropertyGroup>
 
   <!--
