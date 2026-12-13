@@ -1,5 +1,6 @@
 using System.Runtime.ExceptionServices;
 using Com.Salesforce.Marketingcloud;
+using Com.Salesforce.Marketingcloud.Inboxfeature.Config;
 using Com.Salesforce.Marketingcloud.Sfmcsdk;
 using Com.Salesforce.Marketingcloud.Sfmcsdk.Components.Logging;
 using SFMCSDK.Net;
@@ -55,7 +56,6 @@ public sealed partial class MarketingCloudClient
             .SetAccessToken(options.AccessToken)
             .SetMarketingCloudServerUrl(options.ServerUrl)
             .SetMid(options.Mid)
-            .SetInboxEnabled(options.InboxEnabled)
             .SetAnalyticsEnabled(options.AnalyticsEnabled)
             .SetDelayRegistrationUntilContactKeyIsSet(options.DelayRegistrationUntilContactKeySet)
             .Build(global::Android.App.Application.Context);
@@ -63,6 +63,7 @@ public sealed partial class MarketingCloudClient
         var modules = new SFMCSdkModuleConfig.Builder
         {
             EngagementModuleConfig = config,
+            InboxFeatureModuleConfig = InboxFeatureConfig.InvokeBuilder().SetInboxEnabled(options.InboxEnabled).Build(),
         }.Build();
 
         // The callback fires once the core has run the module through initialization. Its argument

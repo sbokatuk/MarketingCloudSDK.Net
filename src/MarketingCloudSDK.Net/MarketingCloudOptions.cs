@@ -50,7 +50,7 @@ public sealed record MarketingCloudOptions
     public required string Mid { get; init; }
 
     /// <summary>
-    /// Whether the Inbox feature is enabled. Default: false, both platforms' own default.
+    /// Whether to enable the Inbox feature during initialization. Defaults to false.
     /// </summary>
     public bool InboxEnabled { get; init; }
 

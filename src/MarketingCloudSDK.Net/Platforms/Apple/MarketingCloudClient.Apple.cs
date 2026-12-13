@@ -52,14 +52,17 @@ public sealed partial class MarketingCloudClient
             .SetAccessToken(options.AccessToken)
             .SetMarketingCloudServerUrl(serverUrl)
             .SetMid(options.Mid)
-            .SetInboxEnabled(options.InboxEnabled)
             .SetAnalyticsEnabled(options.AnalyticsEnabled)
             .SetDelayRegistrationUntilContactKeyIsSet(options.DelayRegistrationUntilContactKeySet)
             .Build();
 
-        var config = new SFMCSdkConfigBuilder()
-            .SetPushFeature(pushConfig)
-            .Build();
+        var builder = new SFMCSdkConfigBuilder().SetPushFeature(pushConfig);
+        if (options.InboxEnabled)
+        {
+            builder.SetInboxFeature(new SFInboxFeatureConfigBuilder().Build());
+        }
+
+        var config = builder.Build();
 
         try
         {

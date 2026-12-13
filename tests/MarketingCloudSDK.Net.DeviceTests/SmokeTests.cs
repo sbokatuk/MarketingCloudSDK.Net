@@ -62,6 +62,7 @@ public static class SmokeTests
                 AccessToken = "devicetests-dummy-token0",
                 ServerUrl = "https://localhost.invalid/",
                 Mid = "000000000",
+                InboxEnabled = true,
                 LogLevel = SfmcLogLevel.Debug,
                 InitializationTimeout = TimeSpan.FromSeconds(90),
             });
